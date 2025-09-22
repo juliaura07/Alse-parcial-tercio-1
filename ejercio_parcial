@@ -1,0 +1,99 @@
+#include <iostream>
+#include <cmath>
+#include <limits>
+using namespace std;
+
+struct Point
+{
+    double x;
+    double y;
+};
+
+// ---------- FUNCIONES A COMPLETAR ----------
+
+// Calcula la distancia euclidiana entre dos puntos
+double calcularDistancia(Point p1, Point p2)
+{
+    return sqrt(pow(p2.x - p1.x, 2) + pow(p2.y - p1.y, 2));
+}
+
+// Permite leer puntos manualmente o usar un conjunto predeterminado
+void leerPuntos(Point puntos[], int n)
+{
+    char opcion;
+    cout << "¿Desea ingresar los puntos manualmente? (s/n): ";
+    cin >> opcion;
+
+    if (opcion == 's' || opcion == 'S')
+    {
+        for (int i = 0; i < n; i++)
+        {
+            cout << "Ingrese las coordenadas del punto " << i + 1 << " (x y): ";
+            cin >> puntos[i].x >> puntos[i].y;
+        }
+    }
+    else
+    {
+        // Puntos predeterminados
+        for (int i = 0; i < n; i++)
+        {
+            puntos[i].x = i * 3; // ejemplo: (0,0), (3,3), (6,6)...
+            puntos[i].y = i * 3;
+        }
+        cout << "Se han cargado puntos predeterminados." << endl;
+    }
+}
+
+// Calcula el punto más cercano al punto ingresado por el usuario
+double calcularDistanciaMasCercana(Point puntos[], int n, const Point &pUsuario, int &indiceMasCercano)
+{
+    double distanciaMin = numeric_limits<double>::max();
+    for (int i = 0; i < n; i++)
+    {
+        double d = calcularDistancia(pUsuario, puntos[i]);
+        if (d < distanciaMin)
+        {
+            distanciaMin = d;
+            indiceMasCercano = i;
+        }
+    }
+    return distanciaMin;
+}
+
+// Muestra el punto más cercano y la distancia
+void mostrarResultado(Point puntos[], int indiceMasCercano, double distancia)
+{
+    cout << "\nEl punto más cercano es: ("
+         << puntos[indiceMasCercano].x << ", "
+         << puntos[indiceMasCercano].y << ")" << endl;
+    cout << "La distancia al punto más cercano es: " << distancia << endl;
+}
+
+// ---------- PROGRAMA PRINCIPAL ----------
+int main()
+{
+    int n;
+    cout << "Ingrese el numero de puntos (minimo 2): ";
+    cin >> n;
+
+    if (n < 2)
+    {
+        cout << "Error: Debe ingresar al menos 2 puntos." << endl;
+        return 1;
+    }
+
+    Point *puntos = new Point[n];
+    leerPuntos(puntos, n);
+
+    Point pUsuario;
+    cout << "\nIngrese las coordenadas del punto desde el que calcular la distancia (x y): ";
+    cin >> pUsuario.x >> pUsuario.y;
+
+    int indiceMasCercano = -1;
+    double distancia = calcularDistanciaMasCercana(puntos, n, pUsuario, indiceMasCercano);
+
+    mostrarResultado(puntos, indiceMasCercano, distancia);
+
+    delete[] puntos;
+    return 0;
+}
